@@ -1,0 +1,74 @@
+<Header name="Raul Correa" photo="/headshot.jpg" />
+
+<Lede>
+Building things that have impact and shipping proof: a ride-share platform with 250+ completed trips, an SEC insider-filing model that was right on 80% of 2,235 trades it had never seen, and internal tools built as an intern at Goldman Sachs. Studying Computer Science & Data Science at University of Wisconsin-Madison.
+</Lede>
+
+## Building
+
+<Role title="NuroStock" href="https://nurostock.com" role="Co-Founder & CEO" dates="July 2025–Present">
+Around 2 years ago, insider trading started trending across Twitter, TikTok, and other social platforms, which got my friends and me looking into who was actually driving that interest. A [FINRA Investor Education Foundation](https://www.finra.org/media-center/newsreleases/2023/finra-foundation-cfa-institute-research-focuses-gen-z-investors) and CFA Institute study found **Gen Z investors are significantly more likely than older generations to take on speculative, high-risk strategies**, with about half saying FOMO drives their investing decisions. That matched what we were seeing: demand had shifted from "best long-term investments" toward chasing faster, riskier returns.
+
+Our first idea was a model that followed known insider wallets to predict crypto moves. It didn't hold up: insiders knew their wallets were being tracked on-chain and sold into the attention once trackers like us piled in, and market caps varied so wildly across tokens that we **couldn't get a reliable correlation across the data**. We learned we needed higher market-cap, more stable stocks instead: high volatility usually means a crash once the attention from one big buyer or big name fades, and crypto's outsized wins and losses work against a model built for steadier, lower-risk signal.
+
+So we moved to public equities, where every insider-trading tracker we looked at just let you copy a trade with no real thesis behind it, and none of them used machine learning to weigh the signal. We also noticed corporate insiders have to disclose trades **within two business days** under SEC Form 4, while members of Congress get up to **45 days**, so insider filings leave the market far less time to react before the information goes stale. We trained scikit-learn Ridge models on insider filings joined with market data from Finnhub, Alpha Vantage, and yfinance, then backtested on 2,235 trades the model hadn't seen. It was right **80.09% of the time**, meaning the price moved at least halfway to our prediction within five days, and we publish the results on a [public accuracy tracker](https://nurostock.com/model-performance). NuroStock is free to use, and we're growing it through daily content across social platforms.
+</Role>
+
+<Role title="CarPal Inc" href="https://github.com/raul-correa-b2a7b6319/CarPal" role="Co-Founder & CEO" dates="August 2022–January 2025">
+In high school, my only options to get to school every day were **waking up at 4:30 AM, walking two miles, and taking a 45-minute train, or paying $1,400 per trimester for a bus service my family couldn't afford**. I wasn't the only one stuck with that choice. So I built CarPal, a web app connecting students who needed affordable rides with upperclassmen willing to drive them.
+
+Before a single ride happened, I had to navigate insurance liability, win the school administration's approval, and earn trust from parents on both sides, which meant pitching the idea directly to my principal and sitting down with riders' and drivers' families to work out the details. CarPal ended up averaging **just $4 per ride** and gained traction through word of mouth across the school: **over 250 completed trips for 20+ riders**, cutting commute times 27% and saving riders about $470 a year. It won 1st place ($2,500) at Uncharted Learning's "Pitch It or Ditch It" and 3rd place at Scarlet Hawk Pitch Day.
+</Role>
+
+## Experience
+
+<Role title="Software Engineer Intern" role="Goldman Sachs" dates="Summer 2026">
+<Project name="Dashboard">
+I built a reactive dashboard with Spring WebFlux, React, and Java that brings data from separate sources into one view. My **first approach hardcoded a mapping for each source**, which worked for the first few and then stopped scaling.
+
+So I rebuilt it around **a config file that maps any new source to a common schema**, which made adding one a config change instead of new code. The lesson that stuck with me: **solve the specific case first, get confident it actually works, and only then generalize**.
+</Project>
+
+<Project name="Document Automation">
+I also built an LLM workflow that drafts structured documents from existing material, and checked its output against finished examples. Splitting the prompt in two let mistakes from the first step carry into the second, so I put it back into **a single prompt**.
+
+It was almost the opposite lesson from the dashboard: there, breaking the problem into a general pattern was the fix, and here **breaking it apart was the mistake**.
+</Project>
+</Role>
+
+<Role title="AI Research Software Engineer" role="University of Wisconsin-Madison, Department of Computer Science & Statistics" dates="June–October 2025">
+For my final project, I helped build an evaluation suite for a nanoGPT model trained on GPT-2 (124M), covering both how to explain the model's behavior and how to catch when it was wrong.
+
+<Project name="Attribution">
+Starting from a model checkpoint and an evaluation dataset, I built PyTorch scripts to compute integrated gradients and attention rollout, tracking which tokens the model relied on as it trained across checkpoints.
+
+My first attention rollout implementation multiplied the attention matrices from each layer together directly, without accounting for the residual connections between layers. That produced attribution scores that were almost uniformly spread across every token instead of pointing to anything specific. The fix was adding an identity matrix into that calculation before combining attention across layers, which corrected for the residual connections and **sharpened the output onto the tokens that actually mattered**.
+</Project>
+
+<Project name="Reliability & Metrics">
+I added rule-based detectors that checked whether specific words, entities, and numbers in a generated claim actually appeared in the context it was supposed to come from, flagging anything that didn't as unsupported. The detector ran into real errors early on: it sometimes **credited a claim as supported just because a word from the context happened to appear in it**, even when the claim wasn't actually backed by that word.
+
+I paired this with a confidence threshold: if the model wasn't confident enough, it had to answer "unknown" instead of guessing. My first threshold was too loose, so hallucinations still slipped through, and when I tightened it, it swung too far the other way and the model said "unknown" far more often than it needed to. After adjusting length-penalty settings and tuning that threshold, **the baseline rate of 117 issues per 1,000 prompts fell by 8.6%**.
+
+I also added unit tests and type hints across the metrics evaluation stack itself, validating the calibration curves, entropy, and attribution scores against reference results. That caught real bugs, including a calibration curve that binned predicted confidence scores incorrectly, which made a genuinely well-calibrated part of the model look miscalibrated until it was fixed. That work **lifted test coverage from about 78% to 82%**. The lesson I took from this: **you have to trust the smaller, foundational pieces, the parts that measure whether something is right or wrong, before you can trust any improvement built on top of them**. If your ability to account for errors is flawed, you'll never actually find real improvements.
+</Project>
+</Role>
+
+<Role title="Software Engineer Intern" role="InCommon" dates="Summers 2023–2024">
+Replaced static spreadsheets with a live analytics dashboard (React, FastAPI), automated data ingestion from 15+ external sources, and cut recurring UI runtime exceptions by roughly a third.
+</Role>
+
+<Role title="Software Engineering Intern" role="Beacon" dates="June–August 2022">
+First intern at this venture-backed startup reimagining on-campus student engagement to fight the loneliness epidemic. Ran user research and beta testing against the target demographic and fed insights to the product team, wrote scripts to automate data collection and analysis, and helped debug the beta product. Also supported hiring and market selection for the summer and fall campaigns.
+</Role>
+
+## Recognition
+
+- 1 of 80 selected for OpenAI's Summit Reception
+- 1st place, $2,500 — Uncharted Learning "Pitch It or Ditch It" (10 teams)
+- 3rd place — Scarlet Hawk Pitch Day (15 teams)
+- UW-Madison Full-Tuition Scholar (0.9% admit rate)
+
+## Education
+
+**University of Wisconsin-Madison** — B.S. Computer Science & Certificate in Data Science, Expected May 2028
