@@ -19,7 +19,7 @@ const components = {
   ),
   h2: (props: HeadingProps) => (
     <h2
-      className="text-xs font-semibold uppercase tracking-[0.14em] text-gray-400 dark:text-zinc-500 mt-10 mb-3"
+      className="text-xs font-semibold uppercase tracking-[0.14em] text-gray-600 dark:text-zinc-400 mt-10 mb-3"
       {...props}
     />
   ),
@@ -57,7 +57,7 @@ const components = {
   ),
   a: ({ href, children, ...props }: AnchorProps) => {
     const className =
-      'text-blue-500 hover:text-blue-700 dark:text-gray-400 hover:dark:text-gray-300 dark:underline dark:underline-offset-2 dark:decoration-gray-800 transition-colors duration-200';
+      'text-blue-600 hover:text-blue-800 dark:text-gray-400 hover:dark:text-gray-300 dark:underline dark:underline-offset-2 dark:decoration-gray-800 transition-colors duration-200';
     if (href?.startsWith('/')) {
       return (
         <Link href={href} className={className} {...props}>
@@ -135,7 +135,7 @@ const components = {
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-blue-500 dark:text-blue-400 underline decoration-blue-300 dark:decoration-blue-400/50 underline-offset-2 hover:text-blue-700 dark:hover:text-blue-300 transition-colors duration-200"
+              className="text-blue-600 dark:text-blue-400 underline decoration-blue-300 dark:decoration-blue-400/50 underline-offset-2 hover:text-blue-700 dark:hover:text-blue-300 transition-colors duration-200"
             >
               {title}
             </a>
@@ -147,7 +147,7 @@ const components = {
             — {role}
           </span>
         </h3>
-        <span className="text-sm text-gray-400 dark:text-zinc-500 tabular-nums whitespace-nowrap">
+        <span className="text-sm text-gray-600 dark:text-zinc-400 tabular-nums whitespace-nowrap">
           {dates}
         </span>
       </div>
@@ -158,7 +158,7 @@ const components = {
   ),
   Project: ({ name, children }: { name: string; children: React.ReactNode }) => (
     <div className="mt-5 first:mt-0">
-      <div className="text-xs font-semibold uppercase tracking-[0.1em] text-gray-400 dark:text-zinc-500 mb-1">
+      <div className="text-xs font-semibold uppercase tracking-[0.1em] text-gray-600 dark:text-zinc-400 mb-1">
         {name}
       </div>
       {children}
@@ -190,7 +190,7 @@ const components = {
             href={link.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm text-gray-400 dark:text-gray-500 hover:text-blue-500 transition-colors duration-200"
+            className="text-sm text-gray-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-200"
           >
             {link.name}
           </a>
