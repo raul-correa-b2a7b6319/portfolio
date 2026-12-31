@@ -1,7 +1,7 @@
 <Header name="Raul Correa" photo="/headshot.jpg" />
 
 <Lede>
-Building things that have impact and shipping proof: a ride-share platform with 250+ completed trips, an SEC insider-filing model that was right on 80% of 2,235 trades it had never seen, and internal tools built as an intern at Goldman Sachs. Studying Computer Science & Data Science at University of Wisconsin-Madison.
+Building things that have impact and shipping proof: a ride-share platform with 250+ completed trips, an SEC insider-filing model tested on 2,235 graded filings, and internal tools built as an intern at Goldman Sachs. Studying Computer Science & Data Science at University of Wisconsin-Madison.
 </Lede>
 
 ## Building
@@ -11,13 +11,35 @@ Around 2 years ago, insider trading started trending across Twitter, TikTok, and
 
 Our first idea was a model that followed known insider wallets to predict crypto moves. It didn't hold up: insiders knew their wallets were being tracked on-chain and sold into the attention once trackers like us piled in, and market caps varied so wildly across tokens that we **couldn't get a reliable correlation across the data**. We learned we needed higher market-cap, more stable stocks instead: high volatility usually means a crash once the attention from one big buyer or big name fades, and crypto's outsized wins and losses work against a model built for steadier, lower-risk signal.
 
-So we moved to public equities, where every insider-trading tracker we looked at just let you copy a trade with no real thesis behind it, and none of them used machine learning to weigh the signal. We also noticed corporate insiders have to disclose trades **within two business days** under SEC Form 4, while members of Congress get up to **45 days**, so insider filings leave the market far less time to react before the information goes stale. We trained scikit-learn Ridge models on insider filings joined with market data from Finnhub, Alpha Vantage, and yfinance, then backtested on 2,235 trades the model hadn't seen. It was right **80.09% of the time**, meaning the price moved at least halfway to our prediction within five days, and we publish the results on a [public accuracy tracker](https://nurostock.com/model-performance). NuroStock is free to use, and we're growing it through daily content across social platforms.
+So we moved to public equities, where every insider-trading tracker we looked at just let you copy a trade with no real thesis behind it, and none of them used machine learning to weigh the signal. We also noticed corporate insiders have to disclose trades **within two business days** under SEC Form 4, while members of Congress get up to **45 days**, so insider filings leave the market far less time to react before the information goes stale. We trained scikit-learn Ridge models on insider filings joined with market data from Finnhub, Alpha Vantage, and yfinance, then graded the predictions. On 2,235 graded filings, the stock reached **at least half the predicted move within five days 80.09% of the time, and the full move 61.07% of the time**. We publish the results on a [public accuracy tracker](https://nurostock.com/model-performance). NuroStock is free to use, and we're growing it through daily content across social platforms.
 </Role>
 
 <Role title="CarPal Inc" href="https://github.com/raul-correa-b2a7b6319/CarPal" role="Co-Founder & CEO" dates="August 2022–January 2025">
 In high school, my only options to get to school every day were **waking up at 4:30 AM, walking two miles, and taking a 45-minute train, or paying $1,400 per trimester for a bus service my family couldn't afford**. I wasn't the only one stuck with that choice. So I built CarPal, a web app connecting students who needed affordable rides with upperclassmen willing to drive them.
 
 Before a single ride happened, I had to navigate insurance liability, win the school administration's approval, and earn trust from parents on both sides, which meant pitching the idea directly to my principal and sitting down with riders' and drivers' families to work out the details. CarPal ended up averaging **just $4 per ride** and gained traction through word of mouth across the school: **over 250 completed trips for 20+ riders**, cutting commute times 27% and saving riders about $470 a year. It won 1st place ($2,500) at Uncharted Learning's "Pitch It or Ditch It" and 3rd place at Scarlet Hawk Pitch Day.
+</Role>
+
+## Projects
+
+I built these three with Claude.
+
+<Role title="AI Video Producer" href="https://github.com/raul-correa-b2a7b6319/ai-video-producer" role="Learns from past videos and makes the next ones" dates="December 2026">
+We grow NuroStock through daily content, so I built a Python program that studies how past posts did, picks what to try next, writes the scripts, and edits finished vertical videos with an AI voice, captions, music, and sound effects. It throws out any script with a number that isn't in the checked facts, and **it never posts anything itself**. A person watches every video first.
+
+The hard part is telling a real pattern from luck. Check enough traits and one will look like a winner by chance, so it **shuffles the scores 5,000 times** to see how often luck gives the same gap, corrects for checking many traits at once (Benjamini-Hochberg), and only trusts a pattern once newer posts show it too. Then Thompson sampling picks the next opening, so ideas with little evidence still get a turn. The public code runs on made-up data, so none of NuroStock's numbers are in it.
+</Role>
+
+<Role title="Closito" href="https://github.com/raul-correa-b2a7b6319/Closito" role="A closet app that makes outfits" dates="December 2026">
+Closito turns photos of my clothes into outfits. A model running in the browser (ISNet) cuts out each background without redrawing the piece, and Claude suggests tags like color, fit, and warmth. Every piece you can see is worth 1 point, a statement piece is worth 2, and **anything under 7 isn't an outfit**.
+
+Claude can suggest a look, but **plain code keeps the score**: a piece I don't own is taken out, and a look that drops under 7 is thrown away. Trying every combination gets out of hand at a few dozen pieces, so the outfit builder samples up to 3,500 combinations of each outfit shape, scores them on things like color, proportion, and weather, and adds accessories to the best 180. For now it's just for my own closet.
+</Role>
+
+<Role title="Ebook Converter" role="Turns PDFs into real ebooks" dates="December 2026">
+A PDF page doesn't resize for a phone, so I built a converter that turns PDFs into ebooks for Apple Books, with chapters, a table of contents, and text you can resize. It also takes Word files, Markdown, web pages, and comics, and a second version runs right on the phone, so the file is never uploaded.
+
+I studied how Calibre, the open-source converter, is designed, then wrote my own version of the idea: **read every format into one shared book model, clean it up once, and write the ebook from there**. A new format only needs a new reader. The time grows in line with the length of the document, and a 317-page PDF took about 2 seconds. **All 55 test conversions passed EPUBCheck**, the standard ebook validator, with 0 errors.
 </Role>
 
 ## Experience
